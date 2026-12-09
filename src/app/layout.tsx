@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Figtree, Outfit } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { COMPANY } from "@/data/company";
+import { COMPANY, FOUNDERS } from "@/data/company";
 import "./globals.css";
 
 const display = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
@@ -27,6 +27,9 @@ const orgJsonLd = {
   url: COMPANY.url,
   logo: `${COMPANY.url}/brand/techtoly-logo.png`,
   email: COMPANY.email,
+  telephone: COMPANY.phone,
+  address: { "@type": "PostalAddress", ...COMPANY.postalAddress },
+  founder: FOUNDERS.map((f) => ({ "@type": "Person", name: f.name, jobTitle: f.role, sameAs: f.linkedin })),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

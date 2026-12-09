@@ -10,11 +10,27 @@ export const COMPANY = {
   email: "hello@techtoly.com",
   careersEmail: "careers@techtoly.com",
   country: "India",
+  phone: "+91-7860057243",
+  phoneHref: "tel:+917860057243",
+  address: "604, Royal Appt Kasam Bau, Opp Bachanni Nagar, Malad East, Mumbai, Maharashtra 400097, India",
+  postalAddress: {
+    streetAddress: "604, Royal Appt Kasam Bau, Opp Bachanni Nagar, Malad East",
+    addressLocality: "Mumbai",
+    addressRegion: "Maharashtra",
+    postalCode: "400097",
+    addressCountry: "IN",
+  },
   // TODO: confirm and fill in before launch
   cin: null as string | null,
-  address: null as string | null,
   linkedin: null as string | null,
 };
+
+export type Founder = { name: string; role: string; photo: string; linkedin: string };
+
+export const FOUNDERS: Founder[] = [
+  { name: "Kavita Prajapati", role: "CEO & Co-founder", photo: "/team/kavita-prajapati.jpg", linkedin: "https://www.linkedin.com/in/kavita--prajapati/" },
+  { name: "Dev Desai", role: "COO & Co-founder", photo: "/team/dev-desai.jpg", linkedin: "https://www.linkedin.com/in/hellodevdesai/" },
+];
 
 export const ZEZO_URL = process.env.NEXT_PUBLIC_ZEZO_URL ?? "https://zezo.example";
 

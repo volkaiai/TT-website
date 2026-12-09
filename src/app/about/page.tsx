@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Button, CardGrid, CtaBand, LinkCards, NumberedList, PageHero, Section } from "@/components/ui";
+import { Founders } from "@/components/Founders";
 import { VALUES } from "@/data/content";
 import { COMPANY } from "@/data/company";
 
@@ -10,7 +11,9 @@ export default function About() {
     ["Legal name", COMPANY.legalName],
     ["Website", COMPANY.domain],
     ["Flagship product", "ZEZO OS"],
-    ["Headquarters", COMPANY.address ?? COMPANY.country],
+    ["Founders", "Kavita Prajapati (CEO) · Dev Desai (COO)"],
+    ["Office", COMPANY.address],
+    ["Phone", COMPANY.phone],
     ...(COMPANY.cin ? [["CIN", COMPANY.cin] as [string, string]] : []),
   ];
   return (
@@ -32,7 +35,11 @@ export default function About() {
         </div>
       </Section>
 
-      <Section>
+      <Section id="founders" eyebrow="Leadership" title={<>Meet the <span className="text-grad">founders.</span></>} intro="TechToly is led by its two co-founders, who run the company day to day and stay close to the businesses that use ZEZO.">
+        <Founders />
+      </Section>
+
+      <Section tone="white">
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-3">Mission</p>
@@ -40,18 +47,18 @@ export default function About() {
             <p className="mt-12 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-3">Vision</p>
             <p className="mt-4 text-balance font-display text-3xl font-medium leading-snug">A world where running a small business means serving customers, not managing software.</p>
           </div>
-          <dl className="divide-y divide-line self-start rounded-[24px] border border-line bg-white">
+          <dl className="divide-y divide-line self-start rounded-[24px] border border-line bg-paper">
             {facts.map(([k, v]) => (
               <div key={k} className="flex flex-col gap-1 px-6 py-5 sm:flex-row sm:justify-between">
                 <dt className="text-sm text-ink-3">{k}</dt>
-                <dd className="font-medium">{v}</dd>
+                <dd className="font-medium sm:max-w-[60%] sm:text-right">{v}</dd>
               </div>
             ))}
           </dl>
         </div>
       </Section>
 
-      <Section tone="white" eyebrow="What we value" title="How we work together.">
+      <Section eyebrow="What we value" title="How we work together.">
         <NumberedList items={VALUES} />
       </Section>
 

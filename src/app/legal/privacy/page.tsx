@@ -13,7 +13,7 @@ export default function Privacy() {
       <PageHero crumbs={[{ href: "/legal/privacy", label: "Privacy policy" }]} eyebrow="Legal" title="Privacy policy" intro={`Last updated ${UPDATED}. This policy explains how ${COMPANY.legalName} ("TechToly", "we") handles personal information collected through ${COMPANY.domain}.`} />
       <Prose>
         <h2>Who we are</h2>
-        <p>{COMPANY.legalName} is a company registered in {COMPANY.country}{COMPANY.address ? `, with its registered office at ${COMPANY.address}` : ""}. We are the data fiduciary for personal information collected through this website. Our products, including ZEZO OS, have their own terms and privacy notices.</p>
+        <p>{COMPANY.legalName} is a company registered in {COMPANY.country}{`, with its office at ${COMPANY.address}`}. We are the data fiduciary for personal information collected through this website. Our products, including ZEZO OS, have their own terms and privacy notices.</p>
 
         <h2>What we collect</h2>
         <ul>
@@ -47,7 +47,7 @@ export default function Privacy() {
         <p>We may update this policy. The date at the top shows when it last changed.</p>
 
         <h2>Contact</h2>
-        <p>Questions about this policy: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.</p>
+        <p>Questions about this policy: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> or <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>.</p>
       </Prose>
     </>
   );

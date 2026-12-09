@@ -9,7 +9,11 @@ export function SiteFooter() {
         <div>
           <Logo tone="light" height={30} />
           <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-white/60">{COMPANY.tagline} We design, build and run AI-first software for growing businesses.</p>
-          <a href={`mailto:${COMPANY.email}`} className="mt-6 inline-block text-[15px] font-semibold text-white hover:text-coral">{COMPANY.email}</a>
+          <ul className="mt-6 space-y-2 text-[15px]">
+            <li><a href={`mailto:${COMPANY.email}`} className="font-semibold text-white hover:text-coral">{COMPANY.email}</a></li>
+            <li><a href={COMPANY.phoneHref} className="font-semibold text-white hover:text-coral">{COMPANY.phone}</a></li>
+            <li className="max-w-xs pt-1 text-[14px] leading-relaxed text-white/55">{COMPANY.address}</li>
+          </ul>
         </div>
         {NAV.map((g) => (
           <div key={g.label}>
