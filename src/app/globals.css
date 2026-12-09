@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* TechToly brand — taken from the wordmark.
+   "Tech" runs a warm gradient (amber → coral → magenta); "Toly" is deep navy. */
+:root {
+  --tt-amber: #ffb800;
+  --tt-orange: #f8973f;
+  --tt-coral: #f87482;
+  --tt-pink: #ff3cb8;
+  --tt-navy: #1e1563;
+  --tt-navy-2: #2a2080;
+  --tt-night: #110c3d;
+  --tt-paper: #fbfaf8;
+  --tt-mist: #f3f1f7;
+  --tt-ink-2: #4a4670;
+  --tt-ink-3: #7a7699;
+  --tt-line: #e6e3ef;
+  --tt-grad: linear-gradient(90deg, var(--tt-amber) 0%, var(--tt-orange) 30%, var(--tt-coral) 62%, var(--tt-pink) 100%);
+}
+
+@theme inline {
+  --color-amber: var(--tt-amber);
+  --color-orange: var(--tt-orange);
+  --color-coral: var(--tt-coral);
+  --color-pink: var(--tt-pink);
+  --color-navy: var(--tt-navy);
+  --color-navy-2: var(--tt-navy-2);
+  --color-night: var(--tt-night);
+  --color-paper: var(--tt-paper);
+  --color-mist: var(--tt-mist);
+  --color-ink-2: var(--tt-ink-2);
+  --color-ink-3: var(--tt-ink-3);
+  --color-line: var(--tt-line);
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui;
+}
+
+html { background: var(--tt-paper); scroll-behavior: smooth; }
+body { background: var(--tt-paper); color: var(--tt-navy); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.025em; }
+:focus-visible { outline: 2px solid var(--tt-pink); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--tt-pink); color: #fff; }
+
+.text-grad { background: var(--tt-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.bg-grad { background: var(--tt-grad); }
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+
+/* The wordmark's detached "pixel" under each T — reused as the site's mark. */
+.pixel { display: inline-block; width: 0.5em; height: 0.5em; background: var(--tt-grad); }
+
+/* pixel field in the hero */
+@keyframes tt-blink { 0%, 100% { opacity: var(--o, 0.9); } 50% { opacity: 0.15; } }
+.px-cell { animation: tt-blink var(--d, 6s) ease-in-out var(--delay, 0s) infinite; }
+
+@keyframes tt-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rise { animation: tt-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise-2 { animation-delay: 0.1s; }
+.rise-3 { animation-delay: 0.2s; }
+.rise-4 { animation-delay: 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* long-form text (legal pages) */
+.prose-tt { color: var(--tt-ink-2); font-size: 1.05rem; line-height: 1.75; }
+.prose-tt h2 { color: var(--tt-navy); font-size: 1.6rem; font-weight: 600; line-height: 1.2; margin: 2.75rem 0 0.9rem; }
+.prose-tt h3 { color: var(--tt-navy); font-size: 1.15rem; font-weight: 600; margin: 1.75rem 0 0.5rem; }
+.prose-tt p { margin: 0.9rem 0; }
+.prose-tt ul { list-style: disc; padding-left: 1.3rem; margin: 0.9rem 0; }
+.prose-tt li { margin: 0.35rem 0; }
+.prose-tt a { color: var(--tt-navy); font-weight: 600; text-decoration: underline; text-decoration-color: var(--tt-coral); text-underline-offset: 3px; }
+.prose-tt strong { color: var(--tt-navy); }
