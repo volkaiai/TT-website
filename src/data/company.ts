@@ -28,8 +28,8 @@ export const COMPANY = {
 export type Founder = { name: string; role: string; photo: string; linkedin: string };
 
 export const FOUNDERS: Founder[] = [
-  { name: "Kavita Prajapati", role: "CEO & Co-founder", photo: "/team/kavita-prajapati.jpg", linkedin: "https://www.linkedin.com/in/kavita--prajapati/" },
-  { name: "Dev Desai", role: "COO & Co-founder", photo: "/team/dev-desai.jpg", linkedin: "https://www.linkedin.com/in/hellodevdesai/" },
+  { name: "Kavita Prajapati", role: "CEO & Co-founder", photo: "/team/kavita-prajapati-bw.jpg", linkedin: "https://www.linkedin.com/in/kavita--prajapati/" },
+  { name: "Dev Desai", role: "COO & Co-founder", photo: "/team/dev-desai-bw.jpg", linkedin: "https://www.linkedin.com/in/hellodevdesai/" },
 ];
 
 export const ZEZO_URL = process.env.NEXT_PUBLIC_ZEZO_URL ?? "https://zezo.example";
